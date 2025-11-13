@@ -3,11 +3,11 @@ import { Star } from "lucide-react";
 
 export default function Wall() {
   return (
-    <div className="mx-20 py-14">
+    <div className="mx-3 lg:mx-20 lg:py-14">
       <h2 className="text-center text-2xl font-bold mb-10 underline">
         Add testimonials to your website with no coding!
       </h2>
-      <div className="columns-3 gap-4 grid-temp">
+      <div className="columns-1 md:columns-2 lg:columns-3 gap-4 grid-temp">
         {testimonials.map((t, i) => (
           <div
             className="break-inside-avoid mb-4 p-4 rounded-2xl shadow 

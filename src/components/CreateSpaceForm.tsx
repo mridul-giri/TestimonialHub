@@ -27,25 +27,34 @@ export default function CreateSpaceForm() {
   };
 
   return (
-    <div className="flex justify-center items-center my-10 mx-10 rounded-2xl">
-      <div className="py-10 px-20 rounded-2xl bg-gradient-to-b from-white/10 to-white/10">
-        <div className="flex flex-col gap-5 py-5">
+    <section className="px-4 sm:px-6 lg:px-10 py-10 flex justify-center">
+      <div
+        className="w-full max-w-xl rounded-2xl bg-gradient-to-b from-white/10 to-white/5
+      px-6 sm:px-10 py-10 shadow-sm shadow-black/20"
+      >
+        <div className="flex flex-col gap-5">
           <input
-            className="border outline-none py-3 px-6 rounded"
+            className="border border-white/20 bg-black/20 text-white/90 placeholder:text-white/40
+          focus:border-white/60 focus:outline-none focus:ring-2 focus:ring-white/40
+          py-3 px-4 rounded transition-colors"
             type="text"
             value={spaceName}
             placeholder="space name"
             onChange={(e) => setSpaceName(e.target.value)}
           />
           <input
-            className="border outline-none py-3 px-6 rounded"
+            className="border border-white/20 bg-black/20 text-white/90 placeholder:text-white/40
+          focus:border-white/60 focus:outline-none focus:ring-2 focus:ring-white/40
+          py-3 px-4 rounded transition-colors"
             type="text"
             placeholder="title"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />
           <textarea
-            className="border outline-none py-3 px-6 rounded"
+            className="border border-white/20 bg-black/20 text-white/90 placeholder:text-white/40
+          focus:border-white/60 focus:outline-none focus:ring-2 focus:ring-white/40
+          py-3 px-4 rounded transition-colors resize-y min-h-32"
             placeholder="description"
             rows={5}
             cols={20}
@@ -55,13 +64,14 @@ export default function CreateSpaceForm() {
 
           <button
             onClick={handleClick}
-            className="py-3 px-6 rounded cursor-pointer bg-gradient-to-b 
-            from-white/50 to-gray-300 text-black"
+            className="py-3 px-6 sm:px-8 rounded bg-gradient-to-b from-white/60 to-gray-200
+          text-black font-medium shadow-sm shadow-black/20 hover:from-white/80
+          hover:to-gray-100 transition-colors"
           >
             Create new Space
           </button>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

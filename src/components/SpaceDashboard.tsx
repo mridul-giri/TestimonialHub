@@ -34,69 +34,94 @@ export default function SpaceDashboard() {
   };
 
   return (
-    <div className="py-10 mx-20">
-      <div className="flex justify-between">
-        <div className="flex flex-col gap-5">
-          <h1 className="text-3xl font-bold">
-            Space Name: {currentSpace?.spaceName}
+    <section className="px-4 sm:px-6 lg:px-12 xl:px-20 py-10">
+      <div className="flex flex-col lg:flex-row justify-between gap-6 lg:gap-12">
+        <div className="flex-1 flex flex-col gap-4">
+          <h1 className="text-2xl sm:text-3xl font-bold">
+            Space Name:{" "}
+            <span className="text-white/90">{currentSpace?.spaceName}</span>
           </h1>
-          <h2 className="text-xl">Space Title: {currentSpace?.title}</h2>
-          <h3 className="">Space Description: {currentSpace?.description}</h3>
-          <div className="flex gap-2">
+          <h2 className="text-lg sm:text-xl text-white/80">
+            Space Title: {currentSpace?.title}
+          </h2>
+          <p className="text-base sm:text-lg text-white/70 leading-relaxed">
+            Space Description: {currentSpace?.description}
+          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 pt-2">
             <Link
               href={`/testimonial/${spaceId}`}
-              className="py-3 px-10 w-fit rounded cursor-pointer bg-gradient-to-b 
-            from-white/50 to-gray-300 text-black "
+              className="inline-flex items-center justify-center py-3 px-8 rounded
+            bg-gradient-to-b from-white/60 to-gray-200 text-black font-medium
+            shadow-sm shadow-black/20 hover:from-white/80 hover:to-gray-100
+            transition-colors"
             >
               Collect Testimonial
             </Link>
-            <div className="flex items-center gap-1">
-              <MoveLeft />
-              <span className="text-lg italic">
-                Share the URL with you customer
+            <div className="inline-flex items-center gap-2 text-white/70">
+              <MoveLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+              <span className="text-sm sm:text-base italic">
+                Share the URL with your customer
               </span>
             </div>
           </div>
         </div>
-        <div className="py-5 pl-5 pr-20 rounded-2xl w-max h-full bg-[#25282c]">
-          <span className="text-xl">Total Testimonial</span>
-          <br />
-          <span className="text-2xl font-bold">{totalTestimonial}</span>
+
+        <div className="lg:w-72 self-start">
+          <div className="rounded-2xl w-full bg-[#25282c] px-6 py-6 text-center">
+            <span className="block text-base sm:text-lg text-white/70">
+              Total Testimonials
+            </span>
+            <span className="text-3xl sm:text-4xl font-bold mt-2">
+              {totalTestimonial}
+            </span>
+          </div>
         </div>
       </div>
 
-      <div className="my-10 border-t">
-        {totalTestimonial == 0 ? (
-          <div className="mt-10 text-2xl">No testimonial yet</div>
+      <div className="my-10 border-t border-white/10 pt-8">
+        {totalTestimonial === 0 ? (
+          <p className="mt-6 text-center text-lg sm:text-xl text-white/70">
+            No testimonial yet
+          </p>
         ) : (
-          <div className="grid grid-cols-3 gap-5 mt-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
             {allTestimonial.map((item: any, index) => (
-              <div
-                className="flex flex-col rounded-2xl p-5 cursor-pointer bg-gradient-to-b 
-              from-white/10 to-white/10"
+              <article
+                className="flex flex-col rounded-2xl p-5 bg-gradient-to-b from-white/10
+            to-white/5 text-white shadow-sm shadow-black/20 border border-white/10
+            gap-3"
                 key={index}
               >
-                <span className="font-bold text-lg">{item.name}</span>
-                <span className="mt-3">{item.content}</span>
-                <span className="flex gap-1 items-center my-3">
+                <span className="font-semibold text-lg sm:text-xl">
+                  {item.name}
+                </span>
+                <p className="text-sm sm:text-base text-white/80 leading-relaxed">
+                  {item.content}
+                </p>
+                <span className="flex gap-1 items-center">
                   {Array.from({ length: item.rating }).map((_, idx) => (
-                    <Star key={idx} fill="yellow" className="w-5 h-5" />
+                    <Star
+                      key={idx}
+                      fill="yellow"
+                      className="w-5 h-5 text-yellow-400"
+                    />
                   ))}
                 </span>
-                <div className="flex gap-5">
+                <div className="flex justify-end">
                   <button
                     onClick={() => deleteTestimonial(item.id)}
-                    className="py-2 px-10 rounded cursor-pointer bg-gradient-to-b 
-            from-white/50 to-gray-300 text-black"
+                    className="py-2 px-6 sm:px-8 rounded bg-gradient-to-b from-white/60
+            to-gray-200 text-black font-medium hover:from-white/80 hover:to-gray-100
+            transition-colors cursor-pointer"
                   >
                     Delete
                   </button>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         )}
       </div>
-    </div>
+    </section>
   );
 }

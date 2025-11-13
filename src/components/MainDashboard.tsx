@@ -31,53 +31,69 @@ export default function MainDashboard() {
     }
   };
   return (
-    <div className="py-10 mx-20 flex flex-col justify-center gap-10">
-      <h1 className="text-3xl font-bold">Overview</h1>
-      <div className="py-5 pl-5 pr-20 rounded-2xl w-max bg-[#25282c]">
-        <span className="text-xl">Total Spaces</span>
-        <br />
-        <span className="text-2xl font-bold">{totalSpaces}</span>
+    <section className="px-4 sm:px-6 lg:px-12 xl:px-20 py-10 flex flex-col gap-8">
+      <div className="flex flex-col gap-4">
+        <h1 className="text-2xl sm:text-3xl font-bold text-white">Overview</h1>
+        <div className="inline-flex items-center gap-4 rounded-2xl bg-[#25282c] px-6 py-5 shadow-sm shadow-black/20">
+          <div>
+            <span className="block text-base sm:text-lg text-white/70">
+              Total Spaces
+            </span>
+            <span className="text-3xl sm:text-4xl font-bold">
+              {totalSpaces}
+            </span>
+          </div>
+        </div>
       </div>
-      <hr />
-      <div className="flex justify-between items-center">
-        <h2 className="text-3xl font-bold">Spaces</h2>
+
+      <hr className="border-white/10" />
+
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <h2 className="text-2xl sm:text-3xl font-bold">Spaces</h2>
         <Link
           href={"/spaceform"}
-          className="py-3 px-6 rounded cursor-pointer bg-gradient-to-b 
-            from-white/50 to-gray-300 text-black"
+          className="inline-flex items-center justify-center py-3 px-6 sm:px-8
+        rounded bg-gradient-to-b from-white/60 to-gray-200 text-black font-medium
+        shadow-sm shadow-black/20 hover:from-white/80 hover:to-gray-100 transition-colors"
         >
           Create a new space
         </Link>
       </div>
-      <div className="grid grid-cols-3 gap-10">
-        {totalSpaces == 0 ? (
-          <span>No space yet</span>
-        ) : (
-          space.map((item: any, index) => (
-            <div
-              className="rounded-2xl py-5 px-10 cursor-pointer bg-gradient-to-b 
-              from-white/10 to-white/10"
+
+      {totalSpaces === 0 ? (
+        <p className="text-center text-lg sm:text-xl text-white/70 py-12">
+          No space yet
+        </p>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+          {space.map((item: any, index) => (
+            <article
+              className="rounded-2xl p-6 bg-gradient-to-b from-white/10 to-white/5
+            text-white shadow-sm shadow-black/20 border border-white/10 flex flex-col gap-4"
               key={index}
             >
               <Link href={`space/${item.id}`}>
-                <div className="pb-4">
-                  <span className="text-xl font-bold">
+                <div className="pb-2">
+                  <span className="block text-lg sm:text-xl font-semibold">
                     Name: {item.spaceName}
                   </span>
-                  <div className="flex gap-5">Title: {item.title}</div>
+                  <span className="text-sm sm:text-base text-white/80">
+                    Title: {item.title}
+                  </span>
                 </div>
               </Link>
               <button
                 onClick={() => deleteSpace(item.id)}
-                className="py-2 px-6 rounded cursor-pointer bg-gradient-to-b 
-                from-white/50 to-gray-300 text-black"
+                className="self-start py-2 px-6 sm:px-7 rounded bg-gradient-to-b from-white/60
+            to-gray-200 text-black font-medium hover:from-white/80 hover:to-gray-100
+            transition-colors"
               >
                 Delete
               </button>
-            </div>
-          ))
-        )}
-      </div>
-    </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }

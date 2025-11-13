@@ -23,50 +23,55 @@ export default function TestimonialForm() {
   };
 
   return (
-    <div className="flex justify-center items-center my-10 mx-10 rounded-2xl">
-      <div className="py-10 px-20 rounded-2xl bg-gradient-to-b from-white/10 to-white/10">
-        <div>
-          <form
-            className="flex flex-col gap-5 py-5"
-            onSubmit={(e) => handleSubmit(e)}
-          >
-            <input
-              className="border outline-none py-3 px-6 rounded"
-              type="text"
-              placeholder="name"
-              value={name}
-              required
-              onChange={(e) => setName(e.target.value)}
-            />
-            <textarea
-              className="border outline-none py-3 px-6 rounded"
-              placeholder="content"
-              rows={5}
-              cols={20}
-              value={content}
-              required
-              onChange={(e) => setContent(e.target.value)}
-            />
-            <input
-              className="border outline-none py-3 px-6 rounded"
-              type="number"
-              value={rating}
-              min={0}
-              max={5}
-              placeholder="rating"
-              required
-              onChange={(e) => setRating(e.target.value)}
-            />
+    <section className="px-4 sm:px-6 lg:px-10 py-10 flex justify-center">
+      <div
+        className="w-full max-w-xl rounded-2xl bg-gradient-to-b from-white/10 to-white/5
+      px-6 sm:px-10 py-10 shadow-sm shadow-black/20"
+      >
+        <form className="flex flex-col gap-5" onSubmit={(e) => handleSubmit(e)}>
+          <input
+            className="border border-white/20 bg-black/20 text-white/90 placeholder:text-white/40
+          focus:border-white/60 focus:outline-none focus:ring-2 focus:ring-white/40
+          py-3 px-4 rounded transition-colors"
+            type="text"
+            placeholder="name"
+            value={name}
+            required
+            onChange={(e) => setName(e.target.value)}
+          />
+          <textarea
+            className="border border-white/20 bg-black/20 text-white/90 placeholder:text-white/40
+          focus:border-white/60 focus:outline-none focus:ring-2 focus:ring-white/40
+          py-3 px-4 rounded transition-colors resize-y min-h-32"
+            placeholder="content"
+            rows={5}
+            cols={20}
+            value={content}
+            required
+            onChange={(e) => setContent(e.target.value)}
+          />
+          <input
+            className="border border-white/20 bg-black/20 text-white/90 placeholder:text-white/40
+          focus:border-white/60 focus:outline-none focus:ring-2 focus:ring-white/40
+          py-3 px-4 rounded transition-colors"
+            type="number"
+            value={rating}
+            min={0}
+            max={5}
+            placeholder="rating"
+            required
+            onChange={(e) => setRating(e.target.value)}
+          />
 
-            <button
-              className="py-3 px-6 rounded cursor-pointer bg-gradient-to-b 
-            from-white/50 to-gray-300 text-black"
-            >
-              Submit Testimonial
-            </button>
-          </form>
-        </div>
+          <button
+            className="py-3 px-6 sm:px-8 rounded bg-gradient-to-b from-white/60 to-gray-200
+          text-black font-medium shadow-sm shadow-black/20 hover:from-white/80
+          hover:to-gray-100 transition-colors"
+          >
+            Submit Testimonial
+          </button>
+        </form>
       </div>
-    </div>
+    </section>
   );
 }
